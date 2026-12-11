@@ -2,21 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    [
-      "C",
-      "G",
-      "C"
-    ],
-    [
-      "G",
-      "O",
-      "I"
-    ],
-    [
-      "C",
-      "G",
-      "C"
-    ]
+    "CGC",
+    "GOI",
+    "CGC"
   ],
   "key": {
     "C": {

@@ -1,14 +1,41 @@
 {
   "replace": false,
   "values": [
-    "vestalihy:aiming_block_ussr",
-    "vestalihy:aiming_block_china",
-    "vestalihy:aiming_block_nato",
-    "vestalihy:aiming_block_germany",
-    "vestalihy:aiming_block_btr",
-    "vestalihy:optics_module",
-    "vestalihy:commander_scope",
-    "vestalihy:invar_m_shell",
-    "vestalihy:throwing_device"
+    {
+      "id": "vestalihy:aiming_block_ussr",
+      "required": false
+    },
+    {
+      "id": "vestalihy:aiming_block_china",
+      "required": false
+    },
+    {
+      "id": "vestalihy:aiming_block_nato",
+      "required": false
+    },
+    {
+      "id": "vestalihy:aiming_block_germany",
+      "required": false
+    },
+    {
+      "id": "vestalihy:aiming_block_btr",
+      "required": false
+    },
+    {
+      "id": "vestalihy:optics_module",
+      "required": false
+    },
+    {
+      "id": "vestalihy:commander_scope",
+      "required": false
+    },
+    {
+      "id": "vestalihy:invar_m_shell",
+      "required": false
+    },
+    {
+      "id": "vestalihy:throwing_device",
+      "required": false
+    }
   ]
 }
