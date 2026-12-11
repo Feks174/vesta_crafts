@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="vestcrafts"
-version="1.2.1"
+version="1.2.2"
 displayName="Vestalihy Crafts"
 authors="Feks174"
 description="Survival crafting recipes for all Vestalihy scopes and equipment, translations, mineable tags and loot tables."
