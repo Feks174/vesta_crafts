@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [
-    "VestScopeGateMixin"
+    "VestScopeGateMixin",
+    "VestScopeCameraClipMixin"
   ],
   "injectors": {
     "defaultRequire": 1
