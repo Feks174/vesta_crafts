@@ -1,22 +1,12 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "pattern": [
-    " G ",
-    "GLG",
-    " R "
+  "ingredients": [
+    {"item": "minecraft:dried_kelp"},
+    {"item": "minecraft:dried_kelp"},
+    {"item": "minecraft:copper_ingot"},
+    {"item": "minecraft:copper_ingot"}
   ],
-  "key": {
-    "G": {
-      "item": "minecraft:glass"
-    },
-    "L": {
-      "item": "minecraft:spyglass"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    }
-  },
   "result": {
     "id": "vestalihy:optics_connector",
     "count": 1
