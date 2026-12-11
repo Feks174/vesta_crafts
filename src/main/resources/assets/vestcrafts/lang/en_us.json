@@ -2,5 +2,6 @@
   "item.vestalihy.emr": "EMR (ration)",
   "item.vestalihy.periscope_solo": "Periscope",
   "item.vestalihy.periscope_arc": "Periscope (arc)",
-  "message.vestcrafts.scope_physical_only": "Scopes only work on physical builds!"
+  "message.vestcrafts.scope_physical_only": "Scopes only work on physical builds!",
+  "message.vestcrafts.scope_too_close": "Too close!"
 }

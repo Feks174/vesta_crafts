@@ -2,5 +2,6 @@
   "item.vestalihy.emr": "ЕМР (рацион)",
   "item.vestalihy.periscope_solo": "Перископ",
   "item.vestalihy.periscope_arc": "Перископ (дуговой)",
-  "message.vestcrafts.scope_physical_only": "Прицел работает только на физичной постройке!"
+  "message.vestcrafts.scope_physical_only": "Прицел работает только на физичной постройке!",
+  "message.vestcrafts.scope_too_close": "Слишком близко!"
 }
