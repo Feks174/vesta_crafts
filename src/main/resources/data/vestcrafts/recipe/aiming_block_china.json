@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    [
+      "C",
+      "G",
+      "G"
+    ],
+    [
+      "G",
+      "O",
+      "I"
+    ],
+    [
+      "G",
+      "G",
+      "C"
+    ]
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:coal"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "O": {
+      "item": "vestalihy:optics_module"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "id": "vestalihy:aiming_block_china",
+    "count": 1
+  }
+}

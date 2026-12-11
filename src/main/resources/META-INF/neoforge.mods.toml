@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="vestcrafts"
+version="1.0.0"
+displayName="Vestalihy Crafts"
+authors="Feks174"
+description="Adds survival crafting recipes for Vestalihy scope blocks (aiming blocks, optics module, commander scope)."
+
+[[dependencies.vestcrafts]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.vestcrafts]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.vestcrafts]]
+    modId="vestalihy"
+    type="required"
+    versionRange="[2.0.0,)"
+    ordering="AFTER"
+    side="BOTH"

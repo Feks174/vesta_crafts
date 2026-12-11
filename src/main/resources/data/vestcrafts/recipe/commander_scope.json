@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    [
+      "R",
+      "G",
+      "R"
+    ],
+    [
+      "I",
+      "O",
+      "I"
+    ],
+    [
+      "R",
+      "G",
+      "R"
+    ]
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "O": {
+      "item": "vestalihy:optics_module"
+    }
+  },
+  "result": {
+    "id": "vestalihy:commander_scope",
+    "count": 1
+  }
+}

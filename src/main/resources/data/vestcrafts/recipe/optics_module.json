@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    [
+      " ",
+      "G",
+      " "
+    ],
+    [
+      "G",
+      "L",
+      "G"
+    ],
+    [
+      "I",
+      " ",
+      "I"
+    ]
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "L": {
+      "item": "minecraft:spyglass"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "id": "vestalihy:optics_module",
+    "count": 1
+  }
+}

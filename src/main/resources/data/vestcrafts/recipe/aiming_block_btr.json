@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    [
+      "G",
+      "I",
+      "G"
+    ],
+    [
+      "R",
+      "O",
+      "R"
+    ],
+    [
+      "G",
+      "I",
+      "G"
+    ]
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "O": {
+      "item": "vestalihy:optics_module"
+    }
+  },
+  "result": {
+    "id": "vestalihy:aiming_block_btr",
+    "count": 1
+  }
+}

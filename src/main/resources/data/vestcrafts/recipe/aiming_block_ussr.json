@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    [
+      "C",
+      "G",
+      "C"
+    ],
+    [
+      "G",
+      "O",
+      "I"
+    ],
+    [
+      "C",
+      "G",
+      "C"
+    ]
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:coal"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "O": {
+      "item": "vestalihy:optics_module"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "id": "vestalihy:aiming_block_ussr",
+    "count": 1
+  }
+}

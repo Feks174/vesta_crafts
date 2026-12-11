@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    [
+      "G",
+      "G",
+      "G"
+    ],
+    [
+      "G",
+      "O",
+      "I"
+    ],
+    [
+      "G",
+      "C",
+      "G"
+    ]
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "O": {
+      "item": "vestalihy:optics_module"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "C": {
+      "item": "minecraft:coal"
+    }
+  },
+  "result": {
+    "id": "vestalihy:aiming_block_nato",
+    "count": 1
+  }
+}
