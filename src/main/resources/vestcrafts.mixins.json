@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.feks.vestcrafts.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "VestScopeGateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -30,3 +30,8 @@ neoForge {
         "${project.mod_id}" { sourceSet sourceSets.main }
     }
 }
+
+dependencies {
+    // Vestalihy (mixin target types: ScopeType, PeriscopeEntity; runtime calls go through reflection)
+    compileOnly files('libs/vestalihy-2.6.1-all.jar')
+}
