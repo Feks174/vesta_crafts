@@ -35,7 +35,8 @@ public class VestScopeGateMixin {
     }
 
     // Vestalihy 2.6.x: startAiming(BlockPos, BlockPos, Direction, Vec3, ScopeType, List)
-    @Inject(method = "startAiming", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
+    @Inject(method = "startAiming(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/world/phys/Vec3;Lcom/vestalihy/block/ScopeType;Ljava/util/List;)V",
+            at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void vestcraft$gateStartAiming26(BlockPos blockPos, BlockPos mountPos, Direction facing,
                                                     Vec3 hitPos, ScopeType scopeType,
                                                     List<BlockPos> moduleList, CallbackInfo ci) {
@@ -43,7 +44,8 @@ public class VestScopeGateMixin {
     }
 
     // Vestalihy 2.5.x: startAiming(BlockPos, BlockPos, Direction, Vec3, ScopeType, BlockPos)
-    @Inject(method = "startAiming", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
+    @Inject(method = "startAiming(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/world/phys/Vec3;Lcom/vestalihy/block/ScopeType;Lnet/minecraft/core/BlockPos;)V",
+            at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void vestcraft$gateStartAiming25(BlockPos blockPos, BlockPos mountPos, Direction facing,
                                                     Vec3 hitPos, ScopeType scopeType,
                                                     BlockPos modulePos, CallbackInfo ci) {
