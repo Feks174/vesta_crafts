@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "vestalihy:aiming_block_ussr",
+    "vestalihy:aiming_block_china",
+    "vestalihy:aiming_block_nato",
+    "vestalihy:aiming_block_germany",
+    "vestalihy:aiming_block_btr",
+    "vestalihy:optics_module",
+    "vestalihy:commander_scope",
+    "vestalihy:invar_m_shell",
+    "vestalihy:throwing_device"
+  ]
+}

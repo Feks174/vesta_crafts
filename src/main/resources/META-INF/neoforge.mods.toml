@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="vestcrafts"
-version="1.0.0"
+version="1.1.0"
 displayName="Vestalihy Crafts"
 authors="Feks174"
-description="Adds survival crafting recipes for Vestalihy scope blocks (aiming blocks, optics module, commander scope)."
+description="Survival crafting recipes for all Vestalihy scopes and equipment, translations, mineable tags and loot tables."
 
 [[dependencies.vestcrafts]]
     modId="neoforge"
