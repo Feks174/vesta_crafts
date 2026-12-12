@@ -1,5 +1,6 @@
 package dev.feks.vestcrafts.client;
 
+import dev.feks.vestcrafts.TooCloseWatcher;
 import dev.feks.vestcrafts.VestCrafts;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

@@ -49,6 +49,22 @@ public final class SableGate {
     }
 
     /**
+     * True ONLY if a Sable sub-level really manages this position. Unlike
+     * {@link #isOnPhysicalBuild} this fails CLOSED when Sable is missing -
+     * used by camera logic that must not skip its own correction.
+     */
+    public static boolean hasSubLevelAt(Level level, BlockPos pos) {
+        init();
+        if (level == null || pos == null) return false;
+        if (!helperPresent || getSubLevelManagingPos == null) return false;
+        try {
+            return getSubLevelManagingPos.invoke(null, level, pos) != null;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /**
      * @return true if the scope at this position may be used. Fails open when
      *         Sable or Vestalihy's helper is unavailable (no physical builds
      *         exist at all in that case, so there is nothing to gate).

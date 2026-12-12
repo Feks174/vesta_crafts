@@ -3,6 +3,7 @@ package dev.feks.vestcrafts.mixin;
 import com.vestalihy.block.ScopeType;
 import com.vestalihy.entity.PeriscopeEntity;
 import dev.feks.vestcrafts.SableGate;
+import dev.feks.vestcrafts.client.ContraptionCam;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,13 +20,15 @@ import java.util.List;
 /**
  * Blocks entering any Vestalihy scope view (aiming blocks, commander scope,
  * periscopes, K/L reentry) unless the scope is placed on a Sable physical
- * build. Prevents using scopes as wallhack cameras on static structures.
+ * build OR on a Create contraption. Prevents using scopes as wallhack
+ * cameras on static structures.
  */
 @Mixin(targets = "com.vestalihy.client.AimingHandler", remap = false)
 public class VestScopeGateMixin {
 
     private static void vestcraft$denyIfNotPhysical(Level level, BlockPos pos, CallbackInfo ci) {
         if (SableGate.isOnPhysicalBuild(level, pos)) return;
+        if (ContraptionCam.isOnContraption(level, pos)) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
             mc.player.displayClientMessage(
