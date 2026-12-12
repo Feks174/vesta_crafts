@@ -1,8 +1,6 @@
 package dev.feks.vestcrafts.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import dev.feks.vestcrafts.ScopeProximity;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -12,11 +10,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * 1) Fixes scope cameras seeing through a SINGLE solid block (push past its
- *    far edge, only when the next block is free).
- * 2) Updates the "too close" state: when the scope camera has an opaque block
- *    right in front of it (within 1 block along the scope facing), the HUD
- *    overlay shows a black screen with "Too close!" instead of the scope view.
+ * Fixes scope cameras seeing through a SINGLE solid block: Vestalihy places
+ * the scope camera exactly on the boundary of the next block when blocks are
+ * in front of it; BlockPos.containing then counts the camera as INSIDE that
+ * solid block, so the block is culled and the scope sees through it.
+ *
+ * We push the camera just past the far edge of the block it is currently in -
+ * but ONLY if the block right behind it is free. If there is a mass of solid
+ * blocks (hull walls), the camera is left in place (vanilla see-through is
+ * kept, building with scopes stays convenient).
  */
 @Mixin(targets = "com.vestalihy.client.AimingHandler", remap = false)
 public class VestScopeCameraClipMixin {
@@ -25,12 +27,6 @@ public class VestScopeCameraClipMixin {
             method = "getCameraLocalPosition(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Lnet/minecraft/world/phys/Vec3;",
             at = @At("RETURN"), remap = false, require = 0)
     private static Vec3 vestcraft$pushCameraOutOfBlocks(Vec3 original, Level level, BlockPos blockPos, Direction facing) {
-        Vec3 result = vestcraft$pushImpl(original, level, facing);
-        vestcraft$updateProximity(level, facing, result);
-        return result;
-    }
-
-    private static Vec3 vestcraft$pushImpl(Vec3 original, Level level, Direction facing) {
         if (original == null || level == null || facing == null) {
             return original;
         }
@@ -54,27 +50,6 @@ public class VestScopeCameraClipMixin {
             }
         }
         return original;
-    }
-
-    private static void vestcraft$updateProximity(Level level, Direction facing, Vec3 cameraPos) {
-        ScopeProximity.lastUpdateNanos = System.nanoTime();
-        ScopeProximity.tooClose = false;
-        if (level == null || facing == null || cameraPos == null) {
-            return;
-        }
-        Vec3 dir = Vec3.atLowerCornerOf(facing.getNormal());
-        if (dir.lengthSqr() == 0.0) {
-            return;
-        }
-        for (double d = 0.25; d <= 1.0 + 1.0e-9; d += 0.25) {
-            Vec3 p = cameraPos.add(dir.scale(d));
-            BlockPos bp = BlockPos.containing(p.x, p.y, p.z);
-            BlockState state = level.getBlockState(bp);
-            if (state.isSolidRender(level, bp)) {
-                ScopeProximity.tooClose = true;
-                return;
-            }
-        }
     }
 
     private static boolean vestcraft$isOpaqueAt(Level level, BlockPos bp) {

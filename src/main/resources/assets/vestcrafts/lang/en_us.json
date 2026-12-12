@@ -3,5 +3,5 @@
   "item.vestalihy.periscope_solo": "Periscope",
   "item.vestalihy.periscope_arc": "Periscope (arc)",
   "message.vestcrafts.scope_physical_only": "Scopes only work on physical builds!",
-  "message.vestcrafts.scope_too_close": "Too close!"
+  "message.vestcrafts.scope_protected_zone": "You can't place blocks right in front of a scope!"
 }
