@@ -3,6 +3,7 @@ package dev.feks.vestcrafts.client;
 import dev.feks.vestcrafts.SableGate;
 import dev.feks.vestcrafts.VestCrafts;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -247,9 +248,12 @@ public final class ContraptionCam {
     }
 
     private static Entity findContraption(Level level, Vec3 pos) {
+        if (!(level instanceof ClientLevel clientLevel)) {
+            return null;
+        }
         Entity best = null;
         double bestDist = Double.MAX_VALUE;
-        for (Entity entity : level.entitiesForRendering()) {
+        for (Entity entity : clientLevel.entitiesForRendering()) {
             if (!contraptionEntityClass.isInstance(entity)) {
                 continue;
             }

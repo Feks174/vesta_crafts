@@ -5,8 +5,10 @@ import com.vestalihy.compat.SableHelper;
 import dev.feks.vestcrafts.client.ContraptionCam;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.Mixin;
@@ -46,7 +48,7 @@ public class VestContraptionCamMixin {
     private static BlockEntity vestcraft$keepAimingOnContraption(Level level, BlockPos pos) {
         if (ContraptionCam.isAimingOnContraption()) {
             // dummy non-null BE: suppresses the auto-stop; never added to the world
-            return new BlockEntity(BlockEntityType.COMMAND_BLOCK, pos);
+            return BlockEntityType.BARREL.create(pos, Blocks.BARREL.defaultBlockState());
         }
         return SableHelper.getBlockEntitySafely(level, pos);
     }
