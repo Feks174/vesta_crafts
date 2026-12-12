@@ -30,9 +30,9 @@ public class VestPeriscopeHitboxMixin {
 
     @Unique
     protected AABB makeBoundingBox(Vec3 pos, EntityDimensions dims) {
-        double hw = dims.width / 2.0;
+        double hw = dims.width() / 2.0;
         // same box vanilla computes for scalable dimensions, extended 1 block up
         return new AABB(pos.x - hw, pos.y, pos.z - hw,
-                        pos.x + hw, pos.y + dims.height + 1.0, pos.z + hw);
+                        pos.x + hw, pos.y + dims.height() + 1.0, pos.z + hw);
     }
 }
