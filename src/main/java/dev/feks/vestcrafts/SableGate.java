@@ -33,6 +33,22 @@ public final class SableGate {
     }
 
     /**
+     * True if the block at this position is a regular world block (NOT part of
+     * a Sable sub-level / physical build). Fails open (true) when Sable is not
+     * installed - then every solid block is a world block by definition.
+     */
+    public static boolean isWorldBlock(Level level, BlockPos pos) {
+        init();
+        if (level == null || pos == null) return false;
+        if (!helperPresent || getSubLevelManagingPos == null) return true;
+        try {
+            return getSubLevelManagingPos.invoke(null, level, pos) == null;
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    /**
      * @return true if the scope at this position may be used. Fails open when
      *         Sable or Vestalihy's helper is unavailable (no physical builds
      *         exist at all in that case, so there is nothing to gate).
