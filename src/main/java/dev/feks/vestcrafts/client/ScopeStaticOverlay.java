@@ -23,14 +23,19 @@ import org.joml.Matrix4fStack;
 
 
 /**
- * Draws the full-screen TV-static "signal loss" overlay at the very end of
- * the frame, after the GUI and after the Vestalihy scope post-processing
- * chain. The scope overlay (vignette, FCS HUD, periscope letterbox) is a GUI
- * layer and in 1.21 the scope post effect renders before the GUI, so the
- * static must be drawn in framebuffer pixel space at the tail of
- * GameRenderer#render to cover the whole screen - scope circle, FCS HUD and
- * periscope letterbox included - while the camera is too close to a world
- * block.
+ * Draws the full-screen TV-static "signal loss" overlay in raw framebuffer
+ * space, on top of everything. There are two entry points per frame, guarded
+ * against double drawing by a frame stamp:
+ * - TooCloseOverlay at RenderGuiEvent.Post (primary: after all GUI layers,
+ *   so it covers the scope mask and the FCS HUD), and
+ * - VestGameRendererMixin at the tail of GameRenderer#render (backup, e.g.
+ *   when a screen is open or another mod swallowed the GUI event).
+ *
+ * IMPORTANT: the raw path must use a symmetric ortho projection
+ * (-near .. +far) so that geometry at z = 0 is inside the clip range. With
+ * the vanilla GUI projection (near 1000 / far 21000) z = 0 maps to NDC z of
+ * -1.1 and every vertex is silently clipped - the overlay would draw
+ * nothing without any error (this was the 1.3.4 regression).
  */
 public final class ScopeStaticOverlay {
 
@@ -44,14 +49,28 @@ public final class ScopeStaticOverlay {
     private static final int TILE = 64;
     private static final float NOISE_ALPHA = 0.92f;
 
-    /** Set by VestGameRendererMixin once its hook has run: the GUI layer draw becomes a fallback only. */
-    public static volatile boolean gameRendererHookApplied;
-
+    /** Incremented by VestGameRendererMixin at the head of GameRenderer#render. */
+    public static volatile int gameRendererFrameId;
+    /** Stamp of the frame in which the overlay was last actually drawn. */
+    private static volatile int drawnFrameStamp = -1;
+    private static boolean drewOnce;
 
     private ScopeStaticOverlay() {
     }
 
-    /** Called from the GameRenderer mixin, in framebuffer pixel space, after the GUI and the scope post effect. */
+    /** The GUI event handler calls this after a successful draw so the tail hook skips the frame. */
+    public static void markDrawnThisFrame() {
+        drawnFrameStamp = gameRendererFrameId;
+    }
+
+    public static boolean wasDrawnThisFrame() {
+        return drawnFrameStamp == gameRendererFrameId;
+    }
+
+    /**
+     * Raw framebuffer-space draw. Called from the GameRenderer tail hook only
+     * when the GUI path did not draw this frame.
+     */
     public static void drawOverlay() {
         if (!TooCloseWatcher.isTooClose()) {
             return;
@@ -76,7 +95,7 @@ public final class ScopeStaticOverlay {
         viewStack.pushMatrix();
         viewStack.identity();
         RenderSystem.applyModelViewMatrix();
-        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0f, width, height, 0.0f, 1000.0f, 21000.0f),
+        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0f, width, height, 0.0f, -1000.0f, 1000.0f),
                 VertexSorting.ORTHOGRAPHIC_Z);
 
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
@@ -107,6 +126,12 @@ public final class ScopeStaticOverlay {
         viewStack.popMatrix();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.enableDepthTest();
+
+        markDrawnThisFrame();
+        if (!drewOnce) {
+            drewOnce = true;
+            VestCrafts.LOGGER.info("[VestCrafts] static overlay drawn via framebuffer path ({}x{})", width, height);
+        }
     }
 
     private static void drawWarningText(Minecraft mc, int width, int height) {

@@ -23,6 +23,8 @@ public final class TooCloseWatcher {
 
     private static long checkedAt = 0L;
     private static boolean tooClose = false;
+    private static boolean loggedState;
+    private static boolean loggedError;
 
     private TooCloseWatcher() {
     }
@@ -49,6 +51,10 @@ public final class TooCloseWatcher {
         }
         checkedAt = now;
         tooClose = compute();
+        if (tooClose != loggedState) {
+            loggedState = tooClose;
+            VestCrafts.LOGGER.info("[VestCrafts] too-close static overlay {}", tooClose ? "ON" : "off");
+        }
         return tooClose;
     }
 
@@ -88,7 +94,11 @@ public final class TooCloseWatcher {
                 }
                 return true;
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            if (!loggedError) {
+                loggedError = true;
+                VestCrafts.LOGGER.error("[VestCrafts] too-close check failed", t);
+            }
         }
         return false;
     }

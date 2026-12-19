@@ -7,7 +7,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,6 +16,12 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
  * Full-screen TV-static "signal loss" overlay with a red warning text,
  * shown while the scope camera is within 1 block of any non-physical
  * (world) block. Blocks belonging to a Sable physical build are ignored.
+ *
+ * RenderGuiEvent.Post fires after every GUI layer in NeoForge 1.21.1
+ * (Gui.render delegates the whole body to the layer manager), so the draw
+ * here covers the Vestalihy scope overlay, vignette, FCS HUD and periscope
+ * letterbox. The GameRenderer tail hook is only a backup for frames where
+ * this event does not run (e.g. a screen is open).
  */
 @EventBusSubscriber(modid = VestCrafts.MODID, value = Dist.CLIENT)
 public final class TooCloseOverlay {
@@ -36,10 +41,7 @@ public final class TooCloseOverlay {
         if (!TooCloseWatcher.isTooClose()) {
             return;
         }
-        // The static is drawn on top of everything by the GameRenderer mixin.
-        // This GUI-layer draw only stays as a fallback in case that mixin
-        // did not apply (the static then shows behind the scope picture).
-        if (ScopeStaticOverlay.gameRendererHookApplied) {
+        if (ScopeStaticOverlay.wasDrawnThisFrame()) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -69,5 +71,8 @@ public final class TooCloseOverlay {
 
         graphics.flush();
         RenderSystem.disableBlend();
+
+        ScopeStaticOverlay.markDrawnThisFrame();
+        VestCrafts.LOGGER.debug("[VestCrafts] static overlay drawn via GUI event path");
     }
 }
