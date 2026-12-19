@@ -9,7 +9,8 @@
   "client": [
     "VestScopeGateMixin",
     "VestScopeCameraClipMixin",
-    "VestContraptionCamMixin"
+    "VestContraptionCamMixin",
+    "VestPostChainMixin"
   ],
   "injectors": {
     "defaultRequire": 1
