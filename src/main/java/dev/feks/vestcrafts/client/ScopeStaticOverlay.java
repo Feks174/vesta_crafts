@@ -151,7 +151,7 @@ public final class ScopeStaticOverlay {
 
         Matrix4fStack viewStack = RenderSystem.getModelViewStack();
         viewStack.pushMatrix();
-        viewStack.setIdentity();
+        viewStack.identity();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0f, width, height, 0.0f, 1000.0f, 21000.0f),
                 VertexSorting.ORTHOGRAPHIC_Z);
