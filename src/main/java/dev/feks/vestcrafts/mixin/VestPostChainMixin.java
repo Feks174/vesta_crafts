@@ -1,6 +1,6 @@
 package dev.feks.vestcrafts.mixin;
 
-import com.mojang.blaze3d.pipeline.PostChain;
+import net.minecraft.client.renderer.PostChain;
 import dev.feks.vestcrafts.client.ScopeStaticOverlay;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
