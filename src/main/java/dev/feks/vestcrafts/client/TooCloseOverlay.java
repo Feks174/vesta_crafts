@@ -36,10 +36,10 @@ public final class TooCloseOverlay {
         if (!TooCloseWatcher.isTooClose()) {
             return;
         }
-        // While a Vestalihy scope post-processing chain is loaded, the static
-        // is drawn on top of it by the PostChain mixin (the scope vignette
-        // otherwise covers the whole GUI). Skip here to avoid a double draw.
-        if (ScopeStaticOverlay.isVestalihyChainActive()) {
+        // The static is drawn on top of everything by the GameRenderer mixin.
+        // This GUI-layer draw only stays as a fallback in case that mixin
+        // did not apply (the static then shows behind the scope picture).
+        if (ScopeStaticOverlay.gameRendererHookApplied) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();

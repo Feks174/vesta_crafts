@@ -1,6 +1,5 @@
 package dev.feks.vestcrafts.client;
 
-import net.minecraft.client.renderer.PostChain;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -22,17 +21,16 @@ import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 
-import java.lang.reflect.Field;
 
 /**
- * Draws the full-screen TV-static "signal loss" overlay AFTER the Vestalihy
- * scope post-processing chain. The scope effect (shaders/post/lens.json) is
- * rendered by GameRenderer at the very end of the frame and covers the whole
- * screen with its vignette, hiding anything the GUI layer drew before it.
- * Rendering the static in the same late phase (tail of PostChain#render)
- * puts it on top of the scope picture, so the whole screen - scope circle
- * included - is covered by interference while the camera is too close to a
- * world block.
+ * Draws the full-screen TV-static "signal loss" overlay at the very end of
+ * the frame, after the GUI and after the Vestalihy scope post-processing
+ * chain. The scope overlay (vignette, FCS HUD, periscope letterbox) is a GUI
+ * layer and in 1.21 the scope post effect renders before the GUI, so the
+ * static must be drawn in framebuffer pixel space at the tail of
+ * GameRenderer#render to cover the whole screen - scope circle, FCS HUD and
+ * periscope letterbox included - while the camera is too close to a world
+ * block.
  */
 public final class ScopeStaticOverlay {
 
@@ -46,90 +44,15 @@ public final class ScopeStaticOverlay {
     private static final int TILE = 64;
     private static final float NOISE_ALPHA = 0.92f;
 
-    private static volatile Field postEffectField;
-    private static volatile Field chainNameField;
+    /** Set by VestGameRendererMixin once its hook has run: the GUI layer draw becomes a fallback only. */
+    public static volatile boolean gameRendererHookApplied;
+
 
     private ScopeStaticOverlay() {
     }
 
-    /**
-     * True when the given post-processing chain belongs to Vestalihy
-     * (scope lens, thermal, ...). The chain name is read reflectively so a
-     * mapping change can never break mixin application.
-     */
-    public static boolean isVestalihyChain(PostChain chain) {
-        try {
-            String name = chainName(chain);
-            return name != null && name.contains("vestalihy");
-        } catch (Throwable t) {
-            return false;
-        }
-    }
-
-    private static String chainName(PostChain chain) throws Exception {
-        Field nf = chainNameField;
-        if (nf == null) {
-            try {
-                nf = PostChain.class.getDeclaredField("name");
-            } catch (NoSuchFieldException e) {
-                for (Field f : PostChain.class.getDeclaredFields()) {
-                    if (f.getType() == String.class) {
-                        nf = f;
-                        break;
-                    }
-                }
-            }
-            if (nf == null) {
-                return null;
-            }
-            nf.setAccessible(true);
-            chainNameField = nf;
-        }
-        Object name = nf.get(chain);
-        return name instanceof String s ? s : null;
-    }
-
-    /**
-     * True while a Vestalihy post-processing chain (scope lens, thermal, ...)
-     * is loaded, i.e. when this overlay is drawn by the PostChain mixin and
-     * the regular GUI layer draw must be skipped to avoid a double image.
-     */
-    public static boolean isVestalihyChainActive() {
-        try {
-            Object gameRenderer = Minecraft.getInstance().gameRenderer;
-            if (gameRenderer == null) {
-                return false;
-            }
-            Field f = postEffectField;
-            if (f == null) {
-                try {
-                    f = GameRenderer.class.getDeclaredField("postEffectId");
-                } catch (NoSuchFieldException e) {
-                    for (Field cand : GameRenderer.class.getDeclaredFields()) {
-                        if (cand.getType() == PostChain.class) {
-                            f = cand;
-                            break;
-                        }
-                    }
-                }
-                if (f == null) {
-                    return false;
-                }
-                f.setAccessible(true);
-                postEffectField = f;
-            }
-            Object chain = f.get(gameRenderer);
-            if (!(chain instanceof PostChain)) {
-                return false;
-            }
-            return isVestalihyChain((PostChain) chain);
-        } catch (Throwable t) {
-            return false;
-        }
-    }
-
-    /** Called from the PostChain mixin, in framebuffer pixel space, after the scope effect pass. */
-    public static void drawAfterPostChain() {
+    /** Called from the GameRenderer mixin, in framebuffer pixel space, after the GUI and the scope post effect. */
+    public static void drawOverlay() {
         if (!TooCloseWatcher.isTooClose()) {
             return;
         }

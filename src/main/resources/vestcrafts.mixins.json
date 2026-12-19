@@ -10,7 +10,7 @@
     "VestScopeGateMixin",
     "VestScopeCameraClipMixin",
     "VestContraptionCamMixin",
-    "VestPostChainMixin"
+    "VestGameRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
